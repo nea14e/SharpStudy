@@ -34,4 +34,33 @@ Console.WriteLine($"Вы только что ввели \"{Console.ReadLine()}\"
  * комментарий
 */
 
-if ()
+Console.WriteLine("Введите делимое:");
+var divisible = int.Parse(Console.ReadLine());
+Console.WriteLine("Введите делитель:");
+var divider = int.Parse(Console.ReadLine());
+
+if (divider != 0)
+{
+    // Команды, когда условие истинно
+    var result = divisible / divider;
+    if (result > 0)
+    {
+        Console.WriteLine($"Результат деления положительный: {result}");
+    }
+    else
+    {
+        if (result < 0)
+        {
+            Console.WriteLine($"Результат деления отрицательный: {result}");
+        }
+        else
+        {
+            Console.WriteLine($"Результат деления равен 0.");
+        }
+    }
+}
+else
+{
+    // Команды, когда условие ложно
+    Console.WriteLine("На 0 делить нельзя!");
+}
