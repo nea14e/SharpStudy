@@ -64,3 +64,30 @@ else
     // Команды, когда условие ложно
     Console.WriteLine("На 0 делить нельзя!");
 }
+
+Console.WriteLine("Введите a:");
+var a = double.Parse(Console.ReadLine());
+Console.WriteLine("Введите b:");
+var b = double.Parse(Console.ReadLine());
+Console.WriteLine("Введите c:");
+var c = double.Parse(Console.ReadLine());
+
+var D = b * b - 4.0 * a * c;
+if (D > 0.0)
+{
+    var x1 = (-b + Math.Sqrt(D)) / (2.0 * a);
+    var x2 = (-b - Math.Sqrt(D)) / (2.0 * a);
+    Console.WriteLine($"2 корня: {x1} и {x2}");
+}
+else
+{
+    if (D == 0.0)
+    {
+        var x = -b / (2.0 * a);
+        Console.WriteLine($"1 корень: {x}");
+    }
+    else
+    {
+        Console.WriteLine("Корней нет");
+    }
+}
