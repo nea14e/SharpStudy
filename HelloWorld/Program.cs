@@ -144,5 +144,10 @@ if (orderState != "Удалён" && orderState != "В архиве")
     Console.WriteLine("Приказ можно видеть в списке приказов");
 }
 
+if (!(orderState == "Удалён" || orderState == "В архиве"))
+{
+    Console.WriteLine("Приказ можно видеть в списке приказов (№2)");
+}
+
 var dateTime = DateTime.Parse("31.12.2026 23:59:59");
 Console.WriteLine(dateTime);
