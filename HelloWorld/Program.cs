@@ -47,22 +47,41 @@ if (divider != 0)
     {
         Console.WriteLine($"Результат деления положительный: {result}");
     }
+    else if (result < 0)
+    {
+        Console.WriteLine($"Результат деления отрицательный: {result}");
+    }
     else
     {
-        if (result < 0)
-        {
-            Console.WriteLine($"Результат деления отрицательный: {result}");
-        }
-        else
-        {
-            Console.WriteLine($"Результат деления равен 0.");
-        }
+        Console.WriteLine($"Результат деления равен 0.");
     }
 }
 else
 {
     // Команды, когда условие ложно
     Console.WriteLine("На 0 делить нельзя!");
+}
+
+var myInt = int.Parse(Console.ReadLine());
+if (myInt == 0)
+{
+    Console.WriteLine("myInt равно 0");
+}
+else if (myInt == 1)
+{
+    Console.WriteLine("myInt равно 1");
+}
+else if (myInt == 2)
+{
+    Console.WriteLine("myInt равно 2");
+}
+else if (myInt == 3)
+{
+    Console.WriteLine("myInt равно 3");
+}
+else
+{
+    Console.WriteLine("myInt другой");
 }
 
 Console.WriteLine("Введите a:");
