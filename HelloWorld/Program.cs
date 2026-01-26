@@ -43,17 +43,17 @@ if (divider != 0)
 {
     // Команды, когда условие истинно
     var result = divisible / (double)divider;
-    if (result > 0)
+    switch (result)
     {
-        Console.WriteLine($"Результат деления положительный: {result}");
-    }
-    else if (result < 0)
-    {
-        Console.WriteLine($"Результат деления отрицательный: {result}");
-    }
-    else
-    {
-        Console.WriteLine($"Результат деления равен 0.");
+        case > 0:
+            Console.WriteLine($"Результат деления положительный: {result}");
+            break;
+        case < 0:
+            Console.WriteLine($"Результат деления отрицательный: {result}");
+            break;
+        default:
+            Console.WriteLine($"Результат деления равен 0.");
+            break;
     }
 }
 else
@@ -63,25 +63,23 @@ else
 }
 
 var myInt = int.Parse(Console.ReadLine());
-if (myInt == 0)
+switch (myInt)
 {
-    Console.WriteLine("myInt равно 0");
-}
-else if (myInt == 1)
-{
-    Console.WriteLine("myInt равно 1");
-}
-else if (myInt == 2)
-{
-    Console.WriteLine("myInt равно 2");
-}
-else if (myInt == 3)
-{
-    Console.WriteLine("myInt равно 3");
-}
-else
-{
-    Console.WriteLine("myInt другой");
+    case 0:
+        Console.WriteLine("myInt равно 0");
+        break;
+    case 1:
+        Console.WriteLine("myInt равно 1");
+        break;
+    case 2:
+        Console.WriteLine("myInt равно 2");
+        break;
+    case 3:
+        Console.WriteLine("myInt равно 3");
+        break;
+    default:
+        Console.WriteLine("myInt другой");
+        break;
 }
 
 Console.WriteLine("Введите a:");
@@ -92,23 +90,24 @@ Console.WriteLine("Введите c:");
 var c = double.Parse(Console.ReadLine());
 
 var D = b * b - 4.0 * a * c;
-if (D > 0.0)
+switch (D)
 {
-    var x1 = (-b + Math.Sqrt(D)) / (2.0 * a);
-    var x2 = (-b - Math.Sqrt(D)) / (2.0 * a);
-    Console.WriteLine($"2 корня: {x1} и {x2}");
-}
-else
-{
-    if (D == 0.0)
+    case > 0.0:
+    {
+        var x1 = (-b + Math.Sqrt(D)) / (2.0 * a);
+        var x2 = (-b - Math.Sqrt(D)) / (2.0 * a);
+        Console.WriteLine($"2 корня: {x1} и {x2}");
+        break;
+    }
+    case 0.0:
     {
         var x = -b / (2.0 * a);
         Console.WriteLine($"1 корень: {x}");
+        break;
     }
-    else
-    {
+    default:
         Console.WriteLine("Корней нет");
-    }
+        break;
 }
 
 var isLoading = true;
