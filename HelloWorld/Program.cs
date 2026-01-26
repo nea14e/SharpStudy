@@ -42,7 +42,7 @@ var divider = int.Parse(Console.ReadLine());
 if (divider != 0)
 {
     // Команды, когда условие истинно
-    var result = divisible / divider;
+    var result = divisible / (double)divider;
     if (result > 0)
     {
         Console.WriteLine($"Результат деления положительный: {result}");
