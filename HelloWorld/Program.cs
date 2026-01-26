@@ -110,3 +110,39 @@ else
         Console.WriteLine("Корней нет");
     }
 }
+
+var isLoading = true;
+if (isLoading)
+{
+    Console.WriteLine("Подождите, идёт загрузка");
+}
+
+var tasksCount = 5;
+var hasPendingTasks = tasksCount > 0;
+
+var orderState = "Черновик";
+var startDate = DateTime.Parse("2026-01-01");
+var endDate = DateTime.Parse("2026-01-31");
+if (orderState == "Черновик" || orderState == "На утверждение")
+{
+    Console.WriteLine("Приказ можно удалить");
+}
+
+if (orderState == "Утверждён" && startDate < DateTime.Now)
+{
+    Console.WriteLine("Приказ ещё не вступил в силу");
+}
+
+if (orderState == "Утверждён" && 
+    startDate >= DateTime.Now && endDate <= DateTime.Now)
+{
+    Console.WriteLine("Приказ сейчас действует");
+}
+
+if (orderState != "Удалён" && orderState != "В архиве")
+{
+    Console.WriteLine("Приказ можно видеть в списке приказов");
+}
+
+var dateTime = DateTime.Parse("31.12.2026 23:59:59");
+Console.WriteLine(dateTime);
