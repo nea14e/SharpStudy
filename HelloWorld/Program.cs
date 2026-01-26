@@ -10,11 +10,11 @@ Console.WriteLine(hello);
 // hello + "4" = "Строка 123";  // Так нельзя
 
 // Типы данных:
-int myNumber = 42;  // Целое число
-double myDouble = 42.001;  // Число с точкой (очень большие/маленькие числа)
-decimal myDecimal = 42.001m;  // Число с точкой (точное хранение)
+int myNumber = 42; // Целое число
+double myDouble = 42.001; // Число с точкой (очень большие/маленькие числа)
+decimal myDecimal = 42.001m; // Число с точкой (точное хранение)
 string myString = "Значение переменной myNumber равно " + myNumber; // Текст
-bool myBool = true;  // Логическое значение (true/false)
+bool myBool = true; // Логическое значение (true/false)
 byte myByte = 255;
 
 Console.WriteLine("Введите первое число:");
@@ -32,7 +32,7 @@ Console.WriteLine($"Вы только что ввели \"{Console.ReadLine()}\"
 /* Это
  * многострочный
  * комментарий
-*/
+ */
 
 Console.WriteLine("Введите делимое:");
 var divisible = int.Parse(Console.ReadLine());
@@ -133,7 +133,7 @@ if (orderState == "Утверждён" && startDate < DateTime.Now)
     Console.WriteLine("Приказ ещё не вступил в силу");
 }
 
-if (orderState == "Утверждён" && 
+if (orderState == "Утверждён" &&
     startDate >= DateTime.Now && endDate <= DateTime.Now)
 {
     Console.WriteLine("Приказ сейчас действует");
