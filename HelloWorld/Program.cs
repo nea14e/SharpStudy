@@ -150,3 +150,22 @@ if (!(orderState == "Удалён" || orderState == "В архиве"))
 
 var dateTime = DateTime.Parse("31.12.2026 23:59:59");
 Console.WriteLine(dateTime);
+
+var signedNumber = int.Parse(Console.ReadLine());
+Console.WriteLine(
+    $"Число {signedNumber} "
+    + (signedNumber > 0
+        ? "положительно"
+        : signedNumber < 0
+            ? "отрицательно"
+            : "равно 0")
+);
+Console.WriteLine(
+    $"Число {signedNumber} "
+    + signedNumber switch
+    {
+        > 0 => $"Число {signedNumber} положительно",
+        < 0 => $"Число {signedNumber} отрицательно",
+        _ => $"Число {signedNumber} равно 0"
+    }
+);
