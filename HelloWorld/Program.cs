@@ -1,5 +1,7 @@
 ﻿// See https://aka.ms/new-console-template for more information
 
+using HelloWorld;
+
 string hello = "Hello, World!";
 Console.WriteLine(hello);
 hello = hello + " - 2!";
@@ -169,3 +171,38 @@ Console.WriteLine(
         _ => $"Число {signedNumber} равно 0"
     }
 );
+
+// Переменные для первого пользователя
+var login = "nea14";
+var password = "12345";
+var birthdate = DateTime.Parse("1990-01-31");
+
+// Переменные для второго пользователя
+var login2 = "nea15";
+var password2 = "23456";
+var birthdate2 = DateTime.Parse("1990-02-28");
+
+// Переменные для третьего пользователя
+var login3 = "nea16";
+var password3 = "34567";
+var birthdate3 = DateTime.Parse("1990-03-01");
+
+// ...
+
+var myUser = new User();
+myUser.Login = "nea17";
+myUser.Password = "45678";
+myUser.Birthdate = DateTime.Parse("1990-04-01");
+Console.WriteLine(myUser.Login);
+
+var myUserDescription = $"Логин: \"{myUser.Login}\", "
+                        + $"пароль: \"{myUser.Password}\", "
+                        + $"дата рождения: {myUser.Birthdate}.";
+Console.WriteLine(myUserDescription);
+
+var myUser2 = new User();
+myUser2.Login = myUser.Login + "№2";
+myUser2.Password = "45678";
+myUser2.Birthdate = DateTime.Parse("1990-05-01");
+Console.WriteLine($"Логин пользователя 1: {myUser.Login}\n" +
+                  $"Логин пользователя 2: {myUser2.Login}.");
