@@ -206,3 +206,45 @@ myUser2.Password = "45678";
 myUser2.Birthdate = DateTime.Parse("1990-05-01");
 Console.WriteLine($"Логин пользователя 1: {myUser.Login}\n" +
                   $"Логин пользователя 2: {myUser2.Login}.");
+
+Console.WriteLine("Какой-то текст 123".Length);
+var myStringAsObject = "Какой-то текст 123";
+var lengthOfString = myStringAsObject.Length;
+Console.WriteLine($"Длина строки \"{myStringAsObject}\"" +
+                  $" равна {lengthOfString}");
+
+// Строка в верхнем регистре: "КАКОЙ-ТО ТЕКСТ 123"
+var myUpperString = myStringAsObject.ToUpper();
+Console.WriteLine($"myUpperString: {myUpperString}");
+
+// Строка в нижнем регистре: "какой-то текст 123"
+var myLowerString = myStringAsObject.ToLower();
+Console.WriteLine($"myLowerString: {myLowerString}");
+
+// Мы можем и так:
+Console.WriteLine("Какой-то текст 123".ToUpper());
+// И даже так:
+Console.WriteLine("Какой-то текст 123".ToUpper().ToLower());
+
+var mySubstring = myStringAsObject.Substring(9, 5);
+Console.WriteLine($"mySubstring: {mySubstring}");
+
+Console.WriteLine(
+    "Длина подстроки: " +
+    myStringAsObject.Substring(9, 5)
+        .ToUpper()
+        .Length
+);
+
+if (myStringAsObject.Substring(9, 5)
+        .ToUpper()
+        .Length > 0)
+{
+    Console.WriteLine("Подстрока с крупными буквами" +
+                      " имеет хотя бы один символ.");
+}
+
+Console.WriteLine();
+Console.WriteLine("Пример строки");
+Console.WriteLine(true);
+Console.WriteLine(123.45m);
