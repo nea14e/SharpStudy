@@ -194,6 +194,29 @@ myUser.Login = "nea17";
 myUser.Password = "45678";
 myUser.Birthdate = DateTime.Parse("1990-04-01");
 Console.WriteLine(myUser.Login);
+if (myUser.Birthdate < User.MinBirthdate)
+{
+    Console.WriteLine($"Дата рождения {myUser.Birthdate}" +
+                      $" меньше разрешённого значения " +
+                      $"{User.MinBirthdate}.");
+}
+
+if (myUser.Birthdate > User.MaxBirthdate)
+{
+    Console.WriteLine($"Дата рождения {myUser.Birthdate}" +
+                      $" больше разрешённого значения " +
+                      $"{User.MaxBirthdate}.");
+}
+
+if (string.IsNullOrWhiteSpace(myUser.Login))
+{
+    Console.WriteLine("Логин пуст или содержит одни пробелы.");
+}
+
+if (string.IsNullOrWhiteSpace(myUser.Password))
+{
+    Console.WriteLine("Пароль пуст или содержит одни пробелы.");
+}
 
 var myUserDescription = $"Логин: \"{myUser.Login}\", "
                         + $"пароль: \"{myUser.Password}\", "
@@ -248,3 +271,9 @@ Console.WriteLine();
 Console.WriteLine("Пример строки");
 Console.WriteLine(true);
 Console.WriteLine(123.45m);
+
+var dateTime1 = new DateTime(2026, 12, 31);
+var dateTime2 = new DateTime(2026, 12, 31, 23, 59, 59);
+
+Console.WriteLine($"Минимальное значение int: {int.MinValue}");
+Console.WriteLine($"Максимальное значение int: {int.MaxValue}");
