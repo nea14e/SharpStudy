@@ -91,13 +91,12 @@ else
     Console.WriteLine("Все попытки завершились с ошибками.");
 }
 
-Console.WriteLine("Выполнить действие? Введите y/n:");
-var input = Console.ReadLine();
-while (input != "y" && input != "n")
+string? input;
+do
 {
-    Console.WriteLine("Повторите ввод:");
+    Console.WriteLine("Выполнить действие? Введите y/n:");
     input = Console.ReadLine();
-}
+} while (input != "y" && input != "n");
 
 if (input == "y")
 {
