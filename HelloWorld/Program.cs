@@ -90,3 +90,20 @@ else
 {
     Console.WriteLine("Все попытки завершились с ошибками.");
 }
+
+Console.WriteLine("Выполнить действие? Введите y/n:");
+var input = Console.ReadLine();
+while (input != "y" && input != "n")
+{
+    Console.WriteLine("Повторите ввод:");
+    input = Console.ReadLine();
+}
+
+if (input == "y")
+{
+    Console.WriteLine("Выбрано ДА");
+}
+else
+{
+    Console.WriteLine("Выбрано НЕТ");
+}
