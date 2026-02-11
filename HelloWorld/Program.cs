@@ -1,24 +1,8 @@
-﻿List<int>? numbers = null;
+﻿using HelloWorld;
 
-int? sum = 0;
-if (numbers == null || numbers.Count == 0)
-{
-    sum = null;
-}
-else
-{
-    foreach (var number in numbers)
-    {
-        sum += number;
-    }
-}
+User? user = null;
 
-if (sum == null)
-{
-    Console.WriteLine("Список пуст.");
-}
-else
-{
-    Console.WriteLine($"Сумма чисел равна {sum}");
-}
+user ??= new User();
 
+Console.WriteLine($"user Numbers Count: " +
+                  $"{user.Numbers?.Count ?? 0}");
