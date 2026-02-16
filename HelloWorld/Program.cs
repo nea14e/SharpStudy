@@ -1,57 +1,50 @@
-﻿var strings = new List<string>
+﻿var data = new List<string>()
 {
-    "Olga",
-    "Nika",
-    "Nastya",
-    "Nikita"
+    "Министерство сельского хозяйства",
+    "Министерство транспорта",
+    "Отдел развития сельского хозяйства Орловской области",
+    "Отделение Центрального банка по Орловской области"
 };
-var query = "Ni";
+var filter = "Минист сель";
 
-var result = new List<string>();
-foreach (var str in strings)
+var results = new List<string>();
+var filterWords = filter.Split(' ');
+foreach (var dataItem in data)
 {
-    if (str.StartsWith(query))
+    var dataWords = dataItem.Split(' ');
+    // Все слова из filterWords должны начинаться
+    // на что-то из dataWords
+    var wasAllWordsFound = true;
+    foreach (var filterWord in filterWords)
     {
-        result.Add(str);
-    }
-}
-
-var data = new List<string>()
-{
-    "Нулевое", "Первое", "Второе", "Третье", "Четвёртое"
-};
-var toFind = new List<string>()
-{
-    "Четвёртое", "Второе", "Несуществующее"
-};
-// Тогда результат должен быть
-// 4, 2, -1
-
-var results = new List<int>();
-foreach (var item in toFind)
-{
-    // Найти номер элемента item в списке data
-    var indexInData = 0;
-    var wasFound = false;
-    foreach (var itemInData in data)
-    {
-        if (itemInData == item)
+        var wasWordFound = false;
+        foreach (var dataWord in dataWords)
         {
-            // Положить номер в results
-            results.Add(indexInData);
-            wasFound = true;
+            if (dataWord.ToUpper().StartsWith(filterWord.ToUpper()))
+            {
+                // Нашли слово
+                wasWordFound = true;
+                break;
+            }
         }
 
-        indexInData++;
+        // Если НЕ нашли текущее слово filterWord в строке из data
+        if (!wasWordFound)
+        {
+            wasAllWordsFound = false;
+            break;
+        }
     }
-    
-    // Здесь мы можем понять, нашли ли мы item в data
-    if (!wasFound)
+
+    // Если нашли все слова, то строка подходит:
+    if (wasAllWordsFound)
     {
-        results.Add(-1);
+        results.Add(dataItem);
     }
 }
 
-var stringResults = string.Join(", ", results);
-Console.WriteLine("Индексы элементов toFind в data:");
-Console.WriteLine(stringResults); 
+Console.WriteLine("Поиск с пробелами (условие \"И\"): результаты:");
+foreach (var result in results)
+{
+    Console.WriteLine(result);
+}
