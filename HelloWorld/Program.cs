@@ -1,32 +1,17 @@
-﻿using HelloWorld;
-
-var dividend = 100;
-var divisor = 0;
-try
+﻿double Sum(double first, double second)
 {
-    if (divisor == 100)
-    {
-        throw new DivideOn100Exception();
-    }
-
-    var result = dividend / divisor;
-    Console.WriteLine(result);
-}
-catch (DivideByZeroException e)
-{
-    Console.WriteLine($"Ошибка: нельзя делить на 0! {e}");
-}
-catch (Exception e)
-{
-    Console.WriteLine($"Ошибка другого вида: {e}");
-}
-finally
-{
-    Console.WriteLine("Это будет выполнено в любом случае");
+    var result = first + second;
+    return result;
 }
 
-using var fileStream = File.OpenRead("C:\\Test.txt");
-var buffer = new byte[fileStream.Length];
-var count = fileStream.Read(buffer, 0, buffer.Length);
-Console.WriteLine(count);
-throw new Exception("Is file still opened?");
+void PrintSum(double x, double y)
+{
+    Console.WriteLine($"Сумма x + y = {Sum(x, y)}");
+}
+
+var result = Sum(100.0, 7.0);
+Console.WriteLine($"sum = {result}");
+
+PrintSum(2.0, 3.0);
+PrintSum(4.0, 5.0);
+
