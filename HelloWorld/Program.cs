@@ -1,18 +1,36 @@
 ﻿using HelloWorld;
 
-DeliveryTask? Function3(List<DeliveryTask> deliveryTasks)
+List<DeliveryTask> FilterPriorityTasks(List<DeliveryTask> deliveryTasks)
 {
-    DeliveryTask? result = null; 
+    var result = new List<DeliveryTask>(); 
     foreach (var deliveryTask in deliveryTasks)
     {
         if (deliveryTask.Priority >= 3)
         {
-            result = deliveryTask;
-            break;
+            result.Add(deliveryTask);
         }
     }
 
     return result;
+}
+
+void PrintTaskList(string tag, List<DeliveryTask> deliveryTasks)
+{
+    foreach (var deliveryTask in deliveryTasks)
+    {
+        Console.WriteLine($"{tag}: task: id: {deliveryTask.Id}" +
+                          $"address: {deliveryTask.Address}," +
+                          $" priority: {deliveryTask.Priority}");
+    }
+}
+
+void AddNewTask(List<DeliveryTask> deliveryTasks)
+{
+    var newTask = new DeliveryTask();
+    newTask.Id = Guid.NewGuid();
+    newTask.Address = Console.ReadLine() ?? "<Адрес не указан>";
+    newTask.Priority = int.Parse(Console.ReadLine() ?? "1");
+    deliveryTasks.Add(newTask);
 }
 
 var data = new List<DeliveryTask>()
@@ -43,14 +61,6 @@ var data = new List<DeliveryTask>()
     }
 };
 
-var foundTask = Function3(data);
-if (foundTask != null)
-{
-    Console.WriteLine($"found task: id: {foundTask.Id}" +
-                      $"address: {foundTask.Address}," +
-                      $" priority: {foundTask.Priority}");
-}
-else
-{
-    Console.WriteLine("No task found");
-}
+PrintTaskList("Первоначальный список", data);
+var foundTasks = FilterPriorityTasks(data);
+PrintTaskList("Отфильтрованный список", foundTasks);
