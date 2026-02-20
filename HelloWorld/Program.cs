@@ -15,3 +15,4 @@ Console.WriteLine($"sum = {result}");
 PrintSum(2.0, 3.0);
 PrintSum(4.0, 5.0);
 
+// Тестовое сохранение
