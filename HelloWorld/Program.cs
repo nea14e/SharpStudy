@@ -1,18 +1,28 @@
-﻿double Sum(double first, double second)
+﻿try
 {
-    var result = first + second;
-    return result;
+    PrintDivision(3, 0); // Тут будет ошибка
+}
+catch (DivideByZeroException exception)
+{
+    Console.WriteLine($"Ошибка перехвачена: {exception.Message}\n" +
+                      $"Стек ошибки:\n{exception.StackTrace}");
 }
 
-void PrintSum(double x, double y)
+int Divide(int first, int second)
 {
-    Console.WriteLine($"Сумма x + y = {Sum(x, y)}");
+    var divisionResult = first / second;
+    return divisionResult;
 }
 
-var result = Sum(100.0, 7.0);
+void PrintDivision(int x, int y)
+{
+        Console.WriteLine($"Частное x / y = {Divide(x, y)}");
+}
+
+var result = Divide(100, 7);
 Console.WriteLine($"sum = {result}");
 
-PrintSum(2.0, 3.0);
-PrintSum(4.0, 5.0);
+PrintDivision(2, 3);
+PrintDivision(4, 5);
 
 // Тестовое сохранение
