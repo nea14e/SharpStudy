@@ -1,17 +1,24 @@
 ﻿using HelloWorld;
 
-List<DeliveryTask> FilterPriorityTasks(List<DeliveryTask> deliveryTasks)
+List<DeliveryTask> FilterTasks(
+    List<DeliveryTask> deliveryTasks, Func<DeliveryTask, bool> condition
+)
 {
-    var result = new List<DeliveryTask>(); 
+    var result = new List<DeliveryTask>();
     foreach (var deliveryTask in deliveryTasks)
     {
-        if (deliveryTask.Priority >= 3)
+        if (condition(deliveryTask))
         {
             result.Add(deliveryTask);
         }
     }
 
     return result;
+}
+
+bool CheckPriority(DeliveryTask deliveryTask)
+{
+    return deliveryTask.Priority >= 3;
 }
 
 void PrintTaskList(string tag, List<DeliveryTask> deliveryTasks)
@@ -22,15 +29,6 @@ void PrintTaskList(string tag, List<DeliveryTask> deliveryTasks)
                           $"address: {deliveryTask.Address}," +
                           $" priority: {deliveryTask.Priority}");
     }
-}
-
-void AddNewTask(List<DeliveryTask> deliveryTasks)
-{
-    var newTask = new DeliveryTask();
-    newTask.Id = Guid.NewGuid();
-    newTask.Address = Console.ReadLine() ?? "<Адрес не указан>";
-    newTask.Priority = int.Parse(Console.ReadLine() ?? "1");
-    deliveryTasks.Add(newTask);
 }
 
 var data = new List<DeliveryTask>()
@@ -62,5 +60,11 @@ var data = new List<DeliveryTask>()
 };
 
 PrintTaskList("Первоначальный список", data);
-var foundTasks = FilterPriorityTasks(data);
+var foundTasks = FilterTasks(data, x => x.Priority >= 3);
 PrintTaskList("Отфильтрованный список", foundTasks);
+
+Func<int, int, int> sum = (x, y) => x + y;
+Func<DeliveryTask, string, bool> tasksWithAddress = 
+    (task, address) => task.Address == address;
+Action<DeliveryTask, string> setTaskAddress = 
+    (task, address) => task.Address = address;
