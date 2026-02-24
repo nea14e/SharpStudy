@@ -64,7 +64,13 @@ var foundTasks = FilterTasks(data, x => x.Priority >= 3);
 PrintTaskList("Отфильтрованный список", foundTasks);
 
 Func<int, int, int> sum = (x, y) => x + y;
-Func<DeliveryTask, string, bool> tasksWithAddress = 
+Func<DeliveryTask, string, bool> tasksWithAddress =
     (task, address) => task.Address == address;
-Action<DeliveryTask, string> setTaskAddress = 
+Action<DeliveryTask, string> setTaskAddress =
     (task, address) => task.Address = address;
+
+var result = data.Where(x => x.Priority >= 3)
+    .OrderByDescending(x => x.Priority)
+    .ThenBy(x => x.Address)
+    .ToList();
+PrintTaskList("Список в результате Linq", result);
