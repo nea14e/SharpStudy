@@ -2,28 +2,30 @@
 
 public class Animal  // Класс "Животное"
 {
-    public readonly string Name;  // Кличка
+    private readonly string _name;  // Кличка
+    public string Name => _name;
+
     private readonly decimal _speed;  // Скорость
-    private decimal _x;  // Координата
+
+    private decimal _x;
+    public decimal X
+    {
+        set => _x = value;
+        get => _x;
+    }
 
     // Конструктор животного - действия при создании животного
     public Animal(string name, decimal speed)
     {
-        Name = name;  // Запоминаем кличку
+        _name = name;  // Запоминаем кличку
         _speed = speed;  // Запоминаем скорость
-        _x = 0.0m;  // Идём на старт
+        X = 0.0m;  // Идём на старт
     }
 
     // Метод "Идти"
     public void Move()
     {
-        _x += _speed;  // Увеличиваем X на Speed
-    }
-
-    // Метод "Узнать координату"
-    public decimal GetX()
-    {
-        return _x;
+        X += _speed;  // Увеличиваем X на Speed
     }
 }
 

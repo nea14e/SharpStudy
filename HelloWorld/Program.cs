@@ -10,7 +10,7 @@ for (var i = 0; i < 100; i++)
     foreach (var animal in animals)
     {
         animal.Move();
-        Console.WriteLine($"{animal.Name}: {animal.GetX()}");
+        Console.WriteLine($"{animal.Name}: {animal.X}");
     }
 
     Console.WriteLine("=================================");
