@@ -1,21 +1,16 @@
 ﻿namespace HelloWorld;
 
-public class Animal  // Класс "Животное"
+public class BaseAnimal  // Класс "Животное"
 {
     private readonly string _name;  // Кличка
     public string Name => _name;
 
     private readonly decimal _speed;  // Скорость
 
-    private decimal _x;
-    public decimal X
-    {
-        set => _x = value;
-        get => _x;
-    }
+    public decimal X { private set; get; }
 
     // Конструктор животного - действия при создании животного
-    public Animal(string name, decimal speed)
+    public BaseAnimal(string name, decimal speed)
     {
         _name = name;  // Запоминаем кличку
         _speed = speed;  // Запоминаем скорость
@@ -23,7 +18,7 @@ public class Animal  // Класс "Животное"
     }
 
     // Метод "Идти"
-    public void Move()
+    public virtual void Move()
     {
         X += _speed;  // Увеличиваем X на Speed
     }
