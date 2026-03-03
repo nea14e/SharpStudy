@@ -1,6 +1,6 @@
 ﻿namespace HelloWorld;
 
-public abstract class BaseAnimal  // Класс "Животное"
+public abstract class BaseAnimal : INamedObject, IMovableObject  // Класс "Животное"
 {
     private readonly string _name;  // Кличка
     public string Name => _name;
