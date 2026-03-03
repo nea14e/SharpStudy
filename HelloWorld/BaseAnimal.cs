@@ -1,6 +1,6 @@
 ﻿namespace HelloWorld;
 
-public class BaseAnimal  // Класс "Животное"
+public abstract class BaseAnimal  // Класс "Животное"
 {
     private readonly string _name;  // Кличка
     public string Name => _name;
@@ -21,6 +21,39 @@ public class BaseAnimal  // Класс "Животное"
     public virtual void Move()
     {
         X += _speed;  // Увеличиваем X на Speed
+        Say();  // Произносим что-нибудь
     }
+
+    protected abstract void Say();
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

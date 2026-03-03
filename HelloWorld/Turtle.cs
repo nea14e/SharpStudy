@@ -32,4 +32,36 @@ public class Turtle : BaseAnimal
 
         base.Move();
     }
+
+    protected override void Say()
+    {
+        Console.WriteLine("Пш-ш-ш!");
+    }
 }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

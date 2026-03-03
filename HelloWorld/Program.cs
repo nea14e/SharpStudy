@@ -2,9 +2,10 @@
 
 var animals = new List<BaseAnimal>
 {
-    new BaseAnimal("Ники", 1.0m),
-    new BaseAnimal("Вова", 1.1m),
-    new Turtle("Панцирный друг")
+    new Turtle("Ники"),
+    new Turtle("Вова"),
+    new Turtle("Панцирный друг"),
+    new Dog("Шарик", 10.0m)
 };
 var random = new Random();
 for (var i = 0; i < 100; i++)
