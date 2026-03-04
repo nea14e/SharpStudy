@@ -1,9 +1,10 @@
 ﻿using HelloWorld;
 
-IDatabaseHelper databaseHelper = new PostgresHelper();
-databaseHelper.CreateDatabase();
-databaseHelper.ExecuteNonQuery("INSERT INTO log VALUES ('Non-Query Test');");
-databaseHelper.ExecuteQuery("SELECT 'Query Test'");
+var point1 = new Point();
+point1.PrintMe();
 
-var childClassObject = new ChildClass();
-childClassObject.Method1();  // Что должен печатать Method1() ???
+var point2 = new Point(3.0, 4.0);
+point2.Y = 5.0;
+point2.PrintMe();
+
+Console.WriteLine($"Общее количество созданных точек: {Point.Count}");
