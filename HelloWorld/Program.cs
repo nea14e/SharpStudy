@@ -8,3 +8,7 @@ point2.Y = 5.0;
 point2.PrintMe();
 
 Console.WriteLine($"Общее количество созданных точек: {Point.Count}");
+
+Console.WriteLine("SettingsSingleton: Id: " + SettingsSingleton.GetInstance().Id);
+Console.WriteLine("SettingsSingleton: Id: " + SettingsSingleton.GetInstance().Id);
+Console.WriteLine("SettingsSingleton: Id: " + SettingsSingleton.GetInstance().Id);
