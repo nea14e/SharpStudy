@@ -12,3 +12,9 @@ Console.WriteLine($"Общее количество созданных точе�
 Console.WriteLine("SettingsSingleton: Id: " + SettingsSingleton.GetInstance().Id);
 Console.WriteLine("SettingsSingleton: Id: " + SettingsSingleton.GetInstance().Id);
 Console.WriteLine("SettingsSingleton: Id: " + SettingsSingleton.GetInstance().Id);
+
+var list1 = new List<string> { "One", "Two", "Three" };
+var list2 = new List<string> { "One", "Two", "Three", "Four" };
+var longestList = list1.GetLongerList(list2);
+Console.WriteLine($"Самый длинный список содержит" +
+                  $" {longestList.Count} элементов");
