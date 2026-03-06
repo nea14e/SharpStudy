@@ -1,9 +1,11 @@
 ﻿using HelloWorld;
 
+var niki = new Turtle("Ники");
+var vova = new Turtle("Вова");
 var animals = new List<BaseAnimal>
 {
-    new Turtle("Ники"),
-    new Turtle("Вова"),
+    niki,
+    vova,
     new Turtle("Панцирный друг"),
     new Dog("Шарик", 10.0m)
 };
@@ -32,3 +34,10 @@ for (var i = 0; i < 100; i++)
 
     Console.WriteLine("=================================");
 }
+
+Console.WriteLine("IsFarther(): " + niki.IsFarther(vova));
+
+var fastestTurtle = animals.Where(animal => animal is Turtle)
+    .OrderByDescending(turtle => turtle.X)
+    .First();
+Console.WriteLine($"Fastest turtle is {fastestTurtle.Name}");
