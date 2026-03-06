@@ -1,28 +1,26 @@
 ﻿using HelloWorld;
 
-var point1 = new Point();
-point1.SetX(1.0)
-    .PrintMe()
-    .SetXy(2.0, 3.0)
-    .PrintMe();
+var point1 = new Point(1.1, 2.2);
+Console.WriteLine(point1);
 
-var point2 = new Point();
-point2.SetXy(4.0, 5.0);
-point2.PrintMe();
+var point2 = new Point(1.0, 2.0);
+var point3 = new Point(10.0, 20.0);
+var rectangle = new Rectangle(point2, point3);
+Console.WriteLine(rectangle);
+Console.WriteLine(rectangle.Contains(point1));
 
-point1.SetX(point2.X + 100.0);
-point1.PrintMe();
+// Пересечение пересекающихся прямоугольников
+var rectangle2 = new Rectangle(
+    new Point(5.0, 6.0),
+    new Point(50.0, 60.0)
+);
+var intersection = rectangle.Intersect(rectangle2);
+Console.WriteLine("rectangle.Intersect(rectangle2): " + intersection);
 
-var point3 = new Point(6.0, 7.0);
-point3.PrintMe();
-
-var point4 = new Point();
-point4.X = 888;
-point4.Y = 999;
-point4.PrintMe();
-
-var points = new List<Point> { point1, point2, point3, point4 };
-foreach (var point in points)
-{
-    point.PrintMe();
-}
+// Пересечение НЕпересекающихся прямоугольников
+var rectangle3 = new Rectangle(
+    new Point(1000.0, 2000.0),
+    new Point(1001.0, 2001.0)
+);
+var intersection2 = rectangle.Intersect(rectangle3);
+Console.WriteLine("rectangle.Intersect(rectangle3): " + intersection2);
