@@ -1,10 +1,12 @@
-﻿using HelloWorld.ServiceExample.Entity;
+﻿using System.Data;
+using HelloWorld.ServiceExample.CommonExtensions;
+using HelloWorld.ServiceExample.Entity;
 
 namespace HelloWorld.ServiceExample.Services;
 
 public class PersonService
 {
-    private static readonly IEnumerable<Person> Persons = new List<Person>()
+    private static readonly IList<Person> Persons = new List<Person>()
     {
         new Person()
         {
@@ -42,5 +44,49 @@ public class PersonService
         }
 
         return result.ToList();
+    }
+
+    public void Create(Person person)
+    {
+        var existing = Persons.FirstOrDefault(p => p.Id == person.Id);
+        if (existing != null)
+        {
+            throw new ConstraintException($"Запись с таким Id уже существует: {person.Id}");
+        }
+
+        Persons.Add(person);
+    }
+
+    public Person Read(Guid id)
+    {
+        var person = Persons.FirstOrDefault(p => p.Id == id);
+        if (person == null)
+        {
+            throw new KeyNotFoundException($"Запись с таким Id не найдена: {id}");
+        }
+
+        return person;
+    }
+
+    public void Update(Person person)
+    {
+        var existingPersonIndex = Persons.IndexOf(p => p.Id == person.Id);
+        if (existingPersonIndex == -1)
+        {
+            throw new KeyNotFoundException($"Запись с таким Id не найдена: {person.Id}");
+        }
+
+        Persons[existingPersonIndex] = person;
+    }
+
+    public void Delete(Guid id)
+    {
+        var person = Persons.FirstOrDefault(p => p.Id == id);
+        if (person == null)
+        {
+            throw new KeyNotFoundException($"Запись с таким Id не найдена: {id}");
+        }
+
+        Persons.Remove(person);
     }
 }
