@@ -1,92 +1,50 @@
-﻿using System.Data;
-using HelloWorld.ServiceExample.CommonExtensions;
-using HelloWorld.ServiceExample.Entity;
+﻿using HelloWorld.ServiceExample.Entity;
+using HelloWorld.ServiceExample.ListFilters;
 
 namespace HelloWorld.ServiceExample.Services;
 
-public class PersonService
+public class PersonService : BaseEntityService<Person, PersonListFilter>
 {
-    private static readonly IList<Person> Persons = new List<Person>()
+    public PersonService()
     {
-        new Person()
+        Entities = new List<Person>()
         {
-            Id = Guid.Parse("61AD28AB-EED5-4735-90B2-C97F40680001"),
-            LastName = "Первый",
-            FirstName = "Пётр",
-            MiddleName = "Петрович",
-            BirthDate = new DateOnly(1980, 1, 1)
-        },
-        new Person()
-        {
-            Id = Guid.Parse("61AD28AB-EED5-4735-90B2-C97F40680002"),
-            LastName = "Второй",
-            FirstName = "Василий",
-            MiddleName = "Васильевич",
-            BirthDate = new DateOnly(1980, 2, 2)
-        }
-    };
-
-    public List<Person> GetList(string? fio, DateOnly? birthDate)
+            new Person()
+            {
+                Id = Guid.Parse("61AD28AB-EED5-4735-90B2-C97F40680001"),
+                LastName = "Первый",
+                FirstName = "Пётр",
+                MiddleName = "Петрович",
+                BirthDate = new DateOnly(1980, 1, 1)
+            },
+            new Person()
+            {
+                Id = Guid.Parse("61AD28AB-EED5-4735-90B2-C97F40680002"),
+                LastName = "Второй",
+                FirstName = "Василий",
+                MiddleName = "Васильевич",
+                BirthDate = new DateOnly(1980, 2, 2)
+            }
+        };
+    }
+    
+    protected override List<Person> FilterList(PersonListFilter listFilter)
     {
-        IEnumerable<Person> result = Persons;
-        if (!string.IsNullOrEmpty(fio))
+        IEnumerable<Person> result = Entities;
+        if (!string.IsNullOrEmpty(listFilter.Fio))
         {
             result = result.Where(p =>
                 $"{p.LastName} {p.FirstName} {p.MiddleName}"
                     .ToUpper()
-                    .Contains(fio.ToUpper())
+                    .Contains(listFilter.Fio.ToUpper())
             );
         }
 
-        if (birthDate != null)
+        if (listFilter.BirthDate != null)
         {
-            result = result.Where(p => p.BirthDate == birthDate);
+            result = result.Where(p => p.BirthDate == listFilter.BirthDate);
         }
 
         return result.ToList();
-    }
-
-    public void Create(Person person)
-    {
-        var existing = Persons.FirstOrDefault(p => p.Id == person.Id);
-        if (existing != null)
-        {
-            throw new ConstraintException($"Запись с таким Id уже существует: {person.Id}");
-        }
-
-        Persons.Add(person);
-    }
-
-    public Person Read(Guid id)
-    {
-        var person = Persons.FirstOrDefault(p => p.Id == id);
-        if (person == null)
-        {
-            throw new KeyNotFoundException($"Запись с таким Id не найдена: {id}");
-        }
-
-        return person;
-    }
-
-    public void Update(Person person)
-    {
-        var existingPersonIndex = Persons.IndexOf(p => p.Id == person.Id);
-        if (existingPersonIndex == -1)
-        {
-            throw new KeyNotFoundException($"Запись с таким Id не найдена: {person.Id}");
-        }
-
-        Persons[existingPersonIndex] = person;
-    }
-
-    public void Delete(Guid id)
-    {
-        var person = Persons.FirstOrDefault(p => p.Id == id);
-        if (person == null)
-        {
-            throw new KeyNotFoundException($"Запись с таким Id не найдена: {id}");
-        }
-
-        Persons.Remove(person);
     }
 }
