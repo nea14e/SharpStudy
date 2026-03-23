@@ -9,12 +9,12 @@ public abstract class BaseEntityService<TEntity, TListFilter>
 {
     protected IList<TEntity> Entities = new List<TEntity>();
 
-    public List<TEntity> GetList(TListFilter listFilter)
+    public virtual List<TEntity> GetList(TListFilter listFilter)
     {
-        return FilterList(listFilter);
+        return FilterList(listFilter, Entities);
     }
 
-    protected abstract List<TEntity> FilterList(TListFilter listFilter);
+    protected abstract List<TEntity> FilterList(TListFilter listFilter, IList<TEntity> list);
     
     public void Create(TEntity entity)
     {

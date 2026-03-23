@@ -28,9 +28,9 @@ public class PersonService : BaseEntityService<Person, PersonListFilter>
         };
     }
     
-    protected override List<Person> FilterList(PersonListFilter listFilter)
+    protected override List<Person> FilterList(PersonListFilter listFilter, IList<Person> list)
     {
-        IEnumerable<Person> result = Entities;
+        IEnumerable<Person> result = list;
         if (!string.IsNullOrEmpty(listFilter.Fio))
         {
             result = result.Where(p =>

@@ -5,9 +5,10 @@ namespace HelloWorld.ServiceExample.Services;
 
 public class DisabilitySheetService : BaseEntityService<DisabilitySheet, DisabilitySheetListFilter>
 {
-    protected override List<DisabilitySheet> FilterList(DisabilitySheetListFilter listFilter)
+    protected override List<DisabilitySheet> FilterList(DisabilitySheetListFilter listFilter,
+        IList<DisabilitySheet> list)
     {
-        IEnumerable<DisabilitySheet> result = Entities;
+        IEnumerable<DisabilitySheet> result = list;
 
         if (listFilter.DateFrom != null)
         {
