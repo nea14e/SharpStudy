@@ -1,20 +1,62 @@
-﻿using HelloWorld;
+﻿using HelloWorld.Trees;
 
-var point1 = new Point();
-point1.PrintMe();
+var organizationTree = new Organization()
+{
+    Id = 1,
+    Name = "Корпорация",
+    Childes =
+    [
+        new Organization()
+        {
+            Id = 2,
+            Name = "Орловское региональное отделение",
+            Childes =
+            [
+                new Organization()
+                {
+                    Id = 4,
+                    Name = "Отдел по продажам",
+                    Childes = []
+                },
+                new Organization()
+                {
+                    Id = 5,
+                    Name = "Научный отдел",
+                    Childes = []
+                }
+            ]
+        },
+        new Organization()
+        {
+            Id = 3,
+            Name = "Курское региональное отделение",
+            Childes =
+            [
+                new Organization()
+                {
+                    Id = 6,
+                    Name = "Отдел по продажам в Курске",
+                    Childes =
+                    [
+                        new Organization()
+                        {
+                            Id = 7,
+                            Name = "Магазин №1 в Курске"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+};
 
-var point2 = new Point(3.0, 4.0);
-point2.Y = 5.0;
-point2.PrintMe();
+Console.WriteLine(organizationTree);
 
-Console.WriteLine($"Общее количество созданных точек: {Point.Count}");
+OrganizationTreeWalker.Apply(organizationTree, org => { Console.WriteLine($"{org.Id}: {org.Name}"); });
 
-Console.WriteLine("SettingsSingleton: Id: " + SettingsSingleton.GetInstance().Id);
-Console.WriteLine("SettingsSingleton: Id: " + SettingsSingleton.GetInstance().Id);
-Console.WriteLine("SettingsSingleton: Id: " + SettingsSingleton.GetInstance().Id);
+OrganizationTreeWalker.FillParentId(organizationTree);
 
-var list1 = new List<string> { "One", "Two", "Three" };
-var list2 = new List<string> { "One", "Two", "Three", "Four" };
-var longestList = list1.GetLongerList(list2);
-Console.WriteLine($"Самый длинный список содержит" +
-                  $" {longestList.Count} элементов");
+Console.WriteLine("ParentId были успешно найдены");
+
+var treeDepth = OrganizationTreeWalker.TreeDepth(organizationTree);
+Console.WriteLine($"Глубина дерева равна {treeDepth}");
