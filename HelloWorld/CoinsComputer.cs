@@ -2,7 +2,7 @@
 
 public static class CoinsComputer
 {
-    public static void GetCombinations(int[] coinValues, int sum, int[]? currentCombination = null)
+    public static int[][] GetCombinations(int[] coinValues, int sum, int[]? currentCombination = null)
     {
         currentCombination ??= [];
 
@@ -15,6 +15,7 @@ public static class CoinsComputer
         var coinValue = coinValues[currentCombination.Length];
         var coinCount = 0;
         int newSum;
+        int[][] result = [];
         do
         {
             newSum = coinValue * coinCount + previousCoinSum;
@@ -27,16 +28,19 @@ public static class CoinsComputer
             {
                 if (newSum == sum)
                 {
-                    Console.WriteLine("CoinsComputer: result: " + string.Join(", ", newCombination));
-                    return;
+                    return [newCombination];
                 }
             }
             else
             {
-                GetCombinations(coinValues, sum, newCombination);
+                var oneResult = GetCombinations(coinValues, sum, newCombination);
+                result = result.Concat(oneResult)
+                    .ToArray();
             }
 
             coinCount++;
         } while (newSum < sum);
+        
+        return result;
     }
 }

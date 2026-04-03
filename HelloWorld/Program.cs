@@ -62,7 +62,11 @@ Console.WriteLine("ParentId были успешно найдены");
 var treeDepth = OrganizationTreeWalker.TreeDepth(organizationTree);
 Console.WriteLine($"Глубина дерева равна {treeDepth}");
 
-CoinsComputer.GetCombinations(
+var combinations = CoinsComputer.GetCombinations(
     [1, 2, 5],
     10
 );
+foreach (var combination in combinations)
+{
+    Console.WriteLine("Калькулятор монеток: результат: " + string.Join(", ", combination));
+}
