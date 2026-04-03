@@ -1,4 +1,5 @@
-﻿using HelloWorld.Trees;
+﻿using HelloWorld;
+using HelloWorld.Trees;
 
 var organizationTree = new Organization()
 {
@@ -60,3 +61,8 @@ Console.WriteLine("ParentId были успешно найдены");
 
 var treeDepth = OrganizationTreeWalker.TreeDepth(organizationTree);
 Console.WriteLine($"Глубина дерева равна {treeDepth}");
+
+CoinsComputer.GetCombinations(
+    [1, 2, 5],
+    10
+);
