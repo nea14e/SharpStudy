@@ -8,5 +8,5 @@ public class Organization
     
     public int? ParentId;
     
-    public List<Organization> Childes;
+    public List<Organization>? Childes;
 }

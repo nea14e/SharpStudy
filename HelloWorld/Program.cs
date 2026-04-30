@@ -62,6 +62,23 @@ Console.WriteLine("ParentId были успешно найдены");
 var treeDepth = OrganizationTreeWalker.TreeDepth(organizationTree);
 Console.WriteLine($"Глубина дерева равна {treeDepth}");
 
+var searchResult = OrganizationTreeWalker.Search(
+    organizationTree,
+    org => org.Name.ToUpper().Contains("ОТДЕЛ")
+);
+foreach (var organization in searchResult)
+{
+    Console.WriteLine($"Результат поиска: {organization.Id}: {organization.Name}");
+}
+
+var treeSearchResult = OrganizationTreeWalker.TreeSearch(
+    organizationTree,
+    org => org.Name == "Научный отдел"
+);
+Console.WriteLine("Поиск по дереву готов. " +
+                  "Наведите мышку на treeSearchResult в отладке," +
+                  "чтобы узнать результаты.");
+
 var combinations = CoinsComputer.GetCombinations(
     [1, 2, 5],
     10

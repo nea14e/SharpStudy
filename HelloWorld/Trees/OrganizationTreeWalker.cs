@@ -42,4 +42,47 @@ public static class OrganizationTreeWalker
             .Max();
         return maxBranchDepth + 1;
     }
+
+    public static List<Organization> Search(
+        Organization organization, Predicate<Organization> predicate
+    )
+    {
+        var result = new List<Organization>();
+        if (predicate(organization))
+        {
+            result.Add(organization);
+        }
+
+        if (organization.Childes != null)
+        {
+            foreach (var child in organization.Childes)
+            {
+                var childResult = Search(child, predicate);
+                result.AddRange(childResult);
+            }
+        }
+
+        return result;
+    }
+
+    public static Organization? TreeSearch(
+        Organization organization, Predicate<Organization> predicate
+    )
+    {
+        organization.Childes = organization.Childes != null
+            ? organization.Childes
+                .Select(child => TreeSearch(child, predicate))
+                .OfType<Organization>()
+                .ToList()
+            : [];
+
+        if (predicate(organization) || organization.Childes.Any())
+        {
+            return organization;
+        }
+        else
+        {
+            return null;
+        }
+    }
 }
